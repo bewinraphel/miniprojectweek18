@@ -3,17 +3,24 @@ part of 'todo_bloc.dart';
 @immutable
 abstract class TodoEvent {}
 
+class LoadingTodo extends TodoEvent {}
+
 class AddTodo extends TodoEvent {
-  final Todo todo;
-  AddTodo(this.todo);
+  final String title;
+  AddTodo(this.title);
 }
 
-class SuccessTodo extends TodoEvent {
-  final String id;
-  SuccessTodo(this.id);
+class ToggleTodo extends TodoEvent {
+  final Todo todo;
+  ToggleTodo(this.todo);
+}
+
+class UpdateTodo extends TodoEvent {
+  final Todo todo;
+  UpdateTodo(this.todo);
 }
 
 class DeleteTodo extends TodoEvent {
-  final String id;
+  final int id;
   DeleteTodo(this.id);
 }

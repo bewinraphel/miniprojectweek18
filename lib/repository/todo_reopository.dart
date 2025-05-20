@@ -7,27 +7,21 @@ class TodoRepository {
   final String baseurl = 'https://jsonplaceholder.typicode.com';
 
   Future<List<Todo>> fetchTodod() async {
-    final response = await http.get(Uri.parse(baseurl));
+    final response = await http.get(Uri.parse('$baseurl/posts'));
 
-    if (response.statusCode == 200) {
-      final List decoded = jsonDecode(response.body);
+    final List decoded = jsonDecode(response.body);
 
-      return decoded.map((e) => Todo.fromJson(e)).toList();
-    } else {
-      throw Exception('failure to lad');
-    }
+    return decoded.map((e) => Todo.fromJson(e)).toList();
   }
 
   Future<Todo> addTodo(String title) async {
+    final body = json.encode({'title': title, 'body': 'hgfdhf', 'userId': 2});
     final response = await http.post(
         Uri.parse(
-          baseurl,
+          '$baseurl/posts',
         ),
-        body: json.encode({
-          'titlle': title,
-          'completed': false,
-        }),
-        headers: {"Content-Type": 'applcation/json'});
+        body: body,
+        headers: {'Content-type': 'application/json; charset=UTF-8'});
 
     if (response.statusCode == 201) {
       return Todo.fromJson(json.decode(response.body));
@@ -36,15 +30,22 @@ class TodoRepository {
     }
   }
 
-  Future<void> toggleTodo(Todo todo) async {
-    await http.put(
-      Uri.parse('$baseurl/todos/${todo.id}'),
-      body: json.encode({"completed": !todo.completed}),
-      headers: {"Content-Type": "application/json"},
-    );
+  Future<Todo> update(Todo data) async {
+    final body = json.encode({'title': data.title, 'body': data.body});
+    print(body);
+    final response = await http.put(Uri.parse('$baseurl/posts/1'), body: body);
+    if (response.statusCode == 200) {
+      return Todo.fromJson(json.decode(response.body));
+    } else {
+      throw Exception('failed add todo');
+    }
   }
 
   Future<void> deleteTodo(int id) async {
     await http.delete(Uri.parse('$baseurl/todos/$id'));
+  }
+
+  todoError(String messange) {
+    return messange;
   }
 }

@@ -1,27 +1,40 @@
 class Todo {
-  final String id;
+final int userId;
+  final int id;
   final String title;
-  final bool completed;
- 
-  Todo({required this.id,   required this.title,required this.completed});
+  final String body;
 
-  factory Todo.fromJson(Map<String, dynamic> json) {
-    return Todo(id: json['id'],   title: json['title'],completed: json['completed']??false);
-  }
+
+  Todo({ required this.userId,
+    required this.id,
+    required this.title,
+    required this.body,});
+
+factory Todo.fromJson(Map<String, dynamic> json) => Todo(
+        userId: json['userId'],
+        id: json['id'],
+        title: json['title'],
+        body: json['body'],
+      );
 
   Map<String, dynamic> toJson() {
-    return {   
-      'id':id,
-      'tittle':title,
-       'completed':completed,
-
-
+    return {
+      'id': id,
+      'tittle': title,
+      'userId':userId,
+      'body': body,
     };
   }
-  
 
-  Todo copyWith({String? tittle, bool? isDone}) {
+  Todo copyWith({String? tittle, bool? completed}) {
     return Todo(
-        id: id,  title: tittle ?? this.title,completed:completed?? this.completed);
+        id: id,
+        title: tittle ?? this.title,
+        userId: userId,
+        body:  body,
+
+        ) 
+        
+        ;
   }
 }
