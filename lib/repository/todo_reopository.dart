@@ -7,7 +7,14 @@ class TodoRepository {
   final String baseurl = 'https://jsonplaceholder.typicode.com';
 
   Future<List<Todo>> fetchTodod() async {
-    final response = await http.get(Uri.parse('$baseurl/posts'));
+    final response = await http.get(
+      Uri.parse('$baseurl/posts'),
+      headers: {
+        'Content-type': 'application/json; charset=UTF-8',
+      },
+    );
+    // print(response.statusCode);
+    // print(response.body);
 
     final List decoded = jsonDecode(response.body);
 
@@ -32,7 +39,7 @@ class TodoRepository {
 
   Future<Todo> update(Todo data) async {
     final body = json.encode({'title': data.title, 'body': data.body});
-    print(body);
+ 
     final response = await http.put(Uri.parse('$baseurl/posts/1'), body: body);
     if (response.statusCode == 200) {
       return Todo.fromJson(json.decode(response.body));

@@ -12,6 +12,8 @@ void main() {
 class MyApp extends StatelessWidget {
   final repo = TodoRepository();
 
+  MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -26,6 +28,8 @@ class MyApp extends StatelessWidget {
 
 class HomePage extends StatelessWidget {
   final TextEditingController controller = TextEditingController();
+
+  HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +50,7 @@ class HomePage extends StatelessWidget {
                       context.read<TodoBloc>().add(AddTodo(title));
                       controller.clear();
                     }
+                    
                   },
                 ),
               ],
